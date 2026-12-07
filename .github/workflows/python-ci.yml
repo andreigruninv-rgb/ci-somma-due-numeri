@@ -11,10 +11,6 @@ on:
 jobs:
   test:
     runs-on: windows-latest
-
-    strategy:
-      matrix:
-        python-version: [3.14, 3.15]
     steps:
       - name: Scarica Repository
         uses: actions/checkout@v4
@@ -24,8 +20,11 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Installa pytest
-        run: python -m pip install pytest
+      - name: Installa dipendenze e pytest
+        run: |
+          python -m pip install --upgrade pip
+          if (Test-Path requirements.txt) { python -m pip install -r requirements.txt }
+          python -m pip install pytest
 
       - name: Esegui i test
         run: python -m pytest -v
