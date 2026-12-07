@@ -11,6 +11,10 @@ on:
 jobs:
   test:
     runs-on: windows-latest
+
+    strategy:
+      matrix:
+        python-version: [3.14, 3.15]
     steps:
       - name: Scarica Repository
         uses: actions/checkout@v4
