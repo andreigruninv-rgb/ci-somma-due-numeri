@@ -1,0 +1,5 @@
+name: Test somma di due numeri CI
+
+on:
+    push:
+        
